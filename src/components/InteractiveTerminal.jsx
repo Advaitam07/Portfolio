@@ -1,10 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Terminal, ShieldAlert, Cpu, HardDrive, Wifi } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Terminal, ShieldAlert, Cpu, HardDrive } from 'lucide-react';
 
 const InteractiveTerminal = () => {
   const [history, setHistory] = useState([
-    { type: 'system', content: 'Aditya Sharma OS v2.4.0-LTS (x86_64-pc-linux-gnu)' },
-    { type: 'system', content: 'Welcome to Aditya Sharma\'s Cloud & DevOps Portfolio Terminal Shell!' },
+    { type: 'system', content: 'Aditya Sharma | Portfolio Terminal' },
+    { type: 'system', content: 'A small portfolio shell emulator. Commands are simulated.' },
     { type: 'system', content: 'Type "help" to view the list of available commands.' },
     { type: 'system', content: '' }
   ]);
@@ -17,67 +17,51 @@ const InteractiveTerminal = () => {
     help: [
       'Available commands:',
       '  help       - Display this list of commands',
-      '  skills     - List cloud, devops, and developer skills',
-      '  projects   - Show key portfolio projects',
-      '  experience - Display career and education timeline',
+      '  skills     - List software, AI, and cloud skills',
+      '  projects   - Show selected public repositories',
+      '  experience - Display experience and education',
       '  contact    - Print contact information and social handles',
       '  clear      - Clear terminal screen',
-      '  sudo cat resume.txt - Print professional resume file'
+      '  resume     - Show resume download link'
     ],
     skills: [
-      'AWS Cloud Services:',
-      '  EC2, S3, RDS, VPC, IAM, Lambda, CloudWatch, Route53',
+      'Programming: Python, Java, JavaScript, TypeScript, Bash',
       '',
-      'DevOps & Infrastructure:',
-      '  Docker, Kubernetes, Jenkins, Git, GitHub Actions, Linux',
+      'Cloud: AWS, EC2, S3, Lambda, API Gateway, IAM, DynamoDB, Cognito',
       '',
-      'Programming & Automation:',
-      '  Python (Boto3), Java, JavaScript (React, Node.js)',
-      '',
-      'Operating Systems:',
-      '  Linux (Ubuntu, CentOS, RHEL, Amazon Linux)'
+      'DevOps: Docker, Git, GitHub Actions, CI/CD, Linux, Nginx, Kubernetes, Terraform',
+      'Backend: Node.js, Express.js, REST APIs, MongoDB, Firebase',
+      'Frontend: React, Next.js, Vite, Tailwind CSS, HTML5, CSS3'
     ],
     projects: [
-      'Deployments & Infrastructure Projects:',
-      '  1. AWS Two-Tier Architecture - Auto Scaling & VPC security design',
-      '  2. CI/CD DevOps Pipeline - Jenkins, Docker, and Kubernetes deployment',
-      '  3. AWS Cost Optimizer - Automated S3 cleanup & unused resources script',
-      '  4. Kubernetes Cluster deployment - High-availability pod architecture',
-      '',
-      'Type "sudo cat resume.txt" for more project highlights.'
+      'Selected public repositories:',
+      '  CloudWise AI     - AWS cloud operations and cost optimization',
+      '  ResQLink Civic AI - AI-assisted disaster response coordination',
+      '  TalentLens AI    - AI hiring and career guidance',
+      '  Nexora AI OS     - Agentic development workspace',
+      '  NetraAI, AI Cloud Lab Assistant, Docker CI/CD Pipeline',
+      '  Visit github.com/Advaitam07 for source and project details.'
     ],
     experience: [
-      'Timeline & Learning Milestones:',
-      '  [Present] IT Engineering Student - Specializing in Cloud Systems',
-      '  [2025] DevOps & Cloud Intern - CI/CD pipeline automation & VPC setups',
-      '  [2024] Personal Dev Projects - Full-stack cloud-native applications',
-      '  [Ongoing] AWS Certified Solutions Architect Associate Prep'
+      '  Software Development Intern - ASAKO (Oct 2026 - Present)',
+      '  Domain Team Member - GDG On Campus, PRMIT&R (Oct 2026 - Present)',
+      '  Campus Ambassador - TATA SONS LIMITED (Aug-Nov 2026)',
+      '  IT Lead - AWS Student Builder Groups, PRMIT&R (Nov 2025 - Present)',
+      '  B.Tech Information Technology - PRMIT&R (2025-2029)'
     ],
     contact: [
       'Connect with me:',
       '  Email:    adityapradipsharma@gmail.com',
+      '  Phone:   +91 88560 76779',
       '  GitHub:   https://github.com/Advaitam07',
-      '  LinkedIn: www.linkedin.com/in/aditya-sharma-73b377363'
+      '  LinkedIn: https://www.linkedin.com/in/aditya-sharma-73b377363'
     ],
-    'sudo cat resume.txt': [
-      '========================================================================',
-      '                       Aditya Sharma - CLOUD & DEVOPS ENGINEER',
-      '========================================================================',
-      'EDUCATION:',
-      '  Bachelor of Technology in Information Technology',
-      '  Focus: Distributed Systems, Cloud Architecture, DevOps Methodologies',
-      '',
-      'PROFESSIONAL SUMMARY:',
-      '  Highly motivated IT Engineering student focusing on cloud operations,',
-      '  continuous integration/deployment, and container orchestration.',
-      '  Passionate about automate-everything methodologies and infrastructure as code.',
-      '',
-      'TECHNICAL SPECIALTIES:',
-      '  - Amazon Web Services (VPC, IAM, CloudWatch, Lambda, S3, RDS, EC2)',
-      '  - CI/CD Pipelines (Jenkins, GitHub Actions, GitLab CI)',
-      '  - Containerization & Orchestration (Docker, Kubernetes/EKS)',
-      '  - Programming Languages: Python, Java, JavaScript, Shell Scripting',
-      '========================================================================'
+    resume: [
+      'Aditya Pradeep Sharma — Software Engineer | AI | Cloud',
+      'B.Tech Information Technology, PRMIT&R (2025–2029)',
+      'Download the PDF resume using the button above or below.',
+      'Email: adityapradipsharma@gmail.com',
+      'GitHub: https://github.com/Advaitam07'
     ]
   };
 
@@ -98,16 +82,6 @@ const InteractiveTerminal = () => {
       return;
     } else if (commands[commandLower]) {
       response = commands[commandLower];
-      isCommandValid = true;
-    } else if (trimmed === 'sudo cat resume.txt') {
-      response = commands['sudo cat resume.txt'];
-      isCommandValid = true;
-    } else if (trimmed.startsWith('sudo') && trimmed !== 'sudo cat resume.txt') {
-      response = [
-        'WARNING: Unauthorized access attempt registered.',
-        '[sudo] password for guest: **********',
-        'Sorry, user guest is not allowed to execute commands as root, except "sudo cat resume.txt".'
-      ];
       isCommandValid = true;
     } else {
       response = [
@@ -154,7 +128,7 @@ const InteractiveTerminal = () => {
         </div>
         <div style={styles.title}>
           <Terminal size={14} style={{ marginRight: '6px' }} />
-          guest@Aditya Sharma-devops-sh: ~
+          guest@aditya-portfolio: ~
         </div>
         <div style={styles.sysStats}>
           <span style={styles.statItem}><Cpu size={12} /> AWS-EC2</span>
@@ -168,7 +142,7 @@ const InteractiveTerminal = () => {
           if (log.type === 'input') {
             return (
               <div key={index} style={styles.line}>
-                <span style={styles.prompt}>guest@Aditya Sharma-devops-sh:~$</span>{' '}
+                <span style={styles.prompt}>guest@aditya-portfolio:~$</span>{' '}
                 <span style={styles.inputText}>{log.content}</span>
               </div>
             );
@@ -198,9 +172,10 @@ const InteractiveTerminal = () => {
 
         {/* Input Form */}
         <form onSubmit={handleSubmit} style={styles.form}>
-          <span style={styles.prompt}>guest@Aditya Sharma-devops-sh:~$</span>
+          <label className="sr-only" htmlFor="portfolio-terminal-input">Terminal command</label>
           <input
             ref={inputRef}
+            id="portfolio-terminal-input"
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}

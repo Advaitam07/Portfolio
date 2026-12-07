@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Play, RotateCcw, Code, Cpu, ShieldCheck, Box, CloudLightning } from 'lucide-react';
 
 const InteractivePipeline = () => {
@@ -10,42 +10,36 @@ const InteractivePipeline = () => {
     { name: 'Code', icon: Code, desc: 'Linting & Static Analysis' },
     { name: 'Build', icon: Cpu, desc: 'Webpack Production Bundle' },
     { name: 'Test', icon: ShieldCheck, desc: 'Unit & Integration Suites' },
-    { name: 'Docker', icon: Box, desc: 'Image Build & AWS ECR Push' },
-    { name: 'Deploy', icon: CloudLightning, desc: 'Rolling Update to AWS EKS' }
+    { name: 'Package', icon: Box, desc: 'Container image step' },
+    { name: 'Deploy', icon: CloudLightning, desc: 'Deployment step' }
   ];
 
   const logMessages = [
     [
-      'Cloning repository Aditya Sharmaam07/aws-devops-portfolio...',
-      'Checking branch main, commit SHA: 8a7c29e...',
-      'Running eslint rule check...',
-      'SUCCESS: 0 linting errors found.'
+      'Reading the sample repository configuration...',
+      'Checking the simulated source branch...',
+      'Running a sample static analysis step...',
+      'SUCCESS: Simulated source checks complete.'
     ],
     [
-      'Running build script: npm run build...',
-      'Generating optimized static assets...',
-      'Chunks created successfully. Size: 1.2MB.',
-      'SUCCESS: Webpack bundle ready.'
+      'Running a sample project build...',
+      'Preparing the simulated build output...',
+      'SUCCESS: Simulated build step complete.'
     ],
     [
-      'Executing unit testing suite...',
-      'Running jest verification on 24 test cases...',
-      'All tests passed successfully (100% code coverage).',
-      'SUCCESS: Test phase complete.'
+      'Running sample automated checks...',
+      'Reviewing the simulated test results...',
+      'SUCCESS: Simulated test step complete.'
     ],
     [
-      'Creating container build context...',
-      'Executing command: docker build -t portfolio:latest .',
-      'Injecting production environment variables...',
-      'Pushing image layers to AWS ECR: 123456789.dkr.ecr.us-east-1.amazonaws.com...',
-      'SUCCESS: Image tag v1.0.4 registered.'
+      'Preparing a sample container build context...',
+      'Running the simulated image build...',
+      'SUCCESS: Simulated package step complete.'
     ],
     [
-      'Triggering rolling update for cluster deployment...',
-      'Connecting to AWS EKS cluster api...',
-      'Applying Helm charts deployment.yaml...',
-      'Verifying pod health status: 3/3 active.',
-      'SUCCESS: Traffic routed to new containers.'
+      'Starting the sample deployment step...',
+      'Checking the simulated deployment status...',
+      'SUCCESS: Simulated deploy step complete.'
     ]
   ];
 
@@ -74,9 +68,8 @@ const InteractivePipeline = () => {
     setStatus('completed');
     setLogs(prev => [
       ...prev,
-      '[PIPELINE SUCCESS] Release v1.0.4 deployed to AWS EC2/EKS production environment.',
-      '[INFO] Deployment Health Status: green',
-      `[INFO] Target Endpoint: https://portfolio.Aditya Sharma.dev/`
+      '[SIMULATION COMPLETE] All example pipeline stages finished.',
+      '[INFO] No remote build or deployment was triggered.'
     ]);
   };
 
@@ -90,8 +83,8 @@ const InteractivePipeline = () => {
     <div className="glass-card" style={styles.container}>
       <div style={styles.header}>
         <div>
-          <h3 style={styles.title}>DevOps CI/CD Pipeline Simulator</h3>
-          <p style={styles.subtitle}>Trigger a mock production deployment workflow to see container orchestration in action.</p>
+          <h3 style={styles.title}>CI/CD pipeline simulator</h3>
+          <p style={styles.subtitle}>An interactive walkthrough only — this does not build or deploy a real application.</p>
         </div>
         <div style={styles.actions}>
           {status === 'completed' || status === 'running' ? (
@@ -176,7 +169,7 @@ const InteractivePipeline = () => {
       {/* Rolling Console Output Log */}
       <div style={styles.consoleContainer}>
         <div style={styles.consoleHeader}>
-          <span>AWS/EKS Deployment Logs</span>
+          <span>Example pipeline logs</span>
           <span style={styles.statusIndicator}>
             STATUS: <span style={{ color: status === 'completed' ? 'var(--success-green)' : status === 'running' ? 'var(--devops-blue)' : '#9CA3AF' }}>
               {status.toUpperCase()}

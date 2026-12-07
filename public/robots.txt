@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://Aditya Sharma.dev/sitemap.xml
+Sitemap: https://advaitam07.github.io/Portfolio/sitemap.xml

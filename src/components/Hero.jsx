@@ -1,205 +1,86 @@
-import React, { useState, useEffect } from 'react';
-import { FileText, ArrowDown, ArrowRight } from 'lucide-react';
-import InteractiveTerminal from './InteractiveTerminal';
+import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './SocialIcons';
 
-const Hero = () => {
-  const titles = [
-    'AWS Cloud Specialist',
-    'DevOps Practitioner',
-    'Linux System Administrator',
-    'Software Developer'
-  ];
+const github = 'https://github.com/Advaitam07';
+const linkedin = 'https://www.linkedin.com/in/aditya-sharma-73b377363';
+const baseUrl = import.meta.env.BASE_URL;
+const roles = ['Software Engineer', 'AI Builder', 'Cloud Enthusiast', 'Community Contributor'];
 
-  const [text, setText] = useState('');
-  const [titleIdx, setTitleIdx] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [speed, setSpeed] = useState(150);
+function Hero() {
+  const [role, setRole] = useState(roles[0]);
 
   useEffect(() => {
-    let timer;
-    const currentFullText = titles[titleIdx];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    if (isDeleting) {
-      // Deleting speed
-      setSpeed(60);
-      timer = setTimeout(() => {
-        setText(currentFullText.substring(0, text.length - 1));
-      }, speed);
-    } else {
-      // Typing speed
-      setSpeed(120);
-      timer = setTimeout(() => {
-        setText(currentFullText.substring(0, text.length + 1));
-      }, speed);
-    }
+    let roleIndex = 0;
+    let characterIndex = roles[0].length;
+    let deleting = true;
+    let timeoutId;
 
-    // Switch state triggers
-    if (!isDeleting && text === currentFullText) {
-      // Pause at full text
-      timer = setTimeout(() => setIsDeleting(true), 1500);
-    } else if (isDeleting && text === '') {
-      setIsDeleting(false);
-      setTitleIdx((prev) => (prev + 1) % titles.length);
-    }
+    const typeNextCharacter = () => {
+      const currentRole = roles[roleIndex];
+      characterIndex += deleting ? -1 : 1;
+      setRole(currentRole.slice(0, characterIndex));
 
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, titleIdx]);
+      let delay = deleting ? 38 : 82;
+      if (!deleting && characterIndex === currentRole.length) {
+        deleting = true;
+        delay = 1450;
+      } else if (deleting && characterIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        delay = 300;
+      }
+      timeoutId = window.setTimeout(typeNextCharacter, delay);
+    };
+
+    timeoutId = window.setTimeout(typeNextCharacter, 1600);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   return (
-    <section id="hero" style={styles.section}>
-      <div className="grid-bg"></div>
-      <div className="radial-glow" style={{ top: '10%', left: '5%' }}></div>
-      <div className="radial-glow" style={{ bottom: '15%', right: '5%', background: 'radial-gradient(circle, var(--devops-blue-glow) 0%, transparent 70%)' }}></div>
-
-      <div className="container" style={styles.container}>
-        <div style={styles.grid}>
-          {/* Text Branding Column */}
-          <div style={styles.introCol}>
-            <div style={styles.badge}>
-              <span style={styles.badgePulse}></span>
-              <span>Available for Internships &amp; Roles</span>
-            </div>
-            
-            <h1 style={styles.mainTitle}>
-              Hi, I'm <span style={styles.nameText}>Aditya Sharma</span>
-            </h1>
-            
-            <h2 style={styles.typingSub}>
-              An aspiring <span style={styles.dynamicText}>{text}</span>
-              <span style={styles.cursor}>|</span>
-            </h2>
-
-            <p style={styles.description}>
-              IT Engineering student specializing in automating infrastructure, orchestrating containers, and deploying robust cloud architectures on AWS. I design pipelines that deploy at speed.
-            </p>
-
-            <div style={styles.actions}>
-              <a href="#projects" className="btn btn-primary" style={styles.btn}>
-                Explore Work <ArrowRight size={16} />
-              </a>
-              <a href="#contact" className="btn btn-secondary" style={styles.btn}>
-                Get In Touch
-              </a>
-              <a 
-                href="/resume.pdf" 
-                download="Aditya Sharma_Resume.pdf" 
-                className="btn btn-outline" 
-                style={{ ...styles.btn, borderStyle: 'dashed' }}
-                onClick={(e) => {
-                  // If resume file isn't uploaded, we provide nice fallback alert
-                  alert("Resume downloading... (Mock File Download Triggered. Add your resume.pdf to 'public/' directory to activate)");
-                }}
-              >
-                <FileText size={16} /> CV.pdf <ArrowDown size={16} />
-              </a>
+    <section className="hero section" id="hero">
+      <div className="hero-grid container">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-line" /> SOFTWARE ENGINEER <span className="eyebrow-divider">/</span> AI <span className="eyebrow-divider">/</span> CLOUD</p>
+          <h1>Aditya Pradeep<br /><span className="gradient-text">Sharma.</span></h1>
+          <p className="hero-role" aria-label="Software Engineer, AI, Cloud">
+            <span aria-hidden="true">{role}</span>
+          </p>
+          <p className="hero-intro">
+            I build thoughtful software applications, AI-powered systems, and cloud-based solutions—grounded in curiosity and hands-on projects.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">View projects <ArrowRight size={16} /></a>
+            <a className="button button-secondary" href={`${baseUrl}Aditya-Pradeep-Sharma-Resume.pdf`} download="Aditya-Pradeep-Sharma-Resume.pdf">
+              Download resume <ArrowDown size={15} />
+            </a>
+          </div>
+          <div className="hero-socials" aria-label="Social profiles">
+            <a href={github} target="_blank" rel="noreferrer"><GithubIcon /> GitHub <ArrowUpRight size={13} /></a>
+            <a href={linkedin} target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn <ArrowUpRight size={13} /></a>
+          </div>
+          <a className="scroll-cue" href="#about"><span /> Scroll to explore</a>
+        </div>
+        <div className="hero-visual">
+          <div className="portrait-frame">
+            <img src={`${baseUrl}aditya-pradeep-sharma.jpg`} alt="Aditya Pradeep Sharma" fetchPriority="high" />
+            <div className="portrait-caption">
+              <span className="caption-index">01 / PROFILE</span>
+              <span>Curious by nature.<br />Builder by practice.</span>
             </div>
           </div>
-
-          {/* Interactive Terminal Column */}
-          <div style={styles.terminalCol}>
-            <InteractiveTerminal />
+          <div className="hero-note">
+            <span className="hero-note-icon">✳</span>
+            <span>Currently pursuing<br /><strong>B.Tech in Information Technology</strong></span>
           </div>
+          <span className="hero-orbit orbit-one" aria-hidden="true" />
+          <span className="hero-orbit orbit-two" aria-hidden="true" />
         </div>
       </div>
     </section>
   );
-};
+}
 
-const styles = {
-  section: {
-    minHeight: '100vh',
-    display: 'flex',
-    alignItems: 'center',
-    paddingTop: '100px',
-    paddingBottom: '50px',
-    position: 'relative',
-    overflow: 'hidden'
-  },
-  container: {
-    position: 'relative',
-    zIndex: 2
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: '1.1fr 0.9fr',
-    gap: '40px',
-    alignItems: 'center',
-    width: '100%'
-  },
-  introCol: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '20px'
-  },
-  badge: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-    background: 'rgba(16, 185, 129, 0.08)',
-    border: '1px solid rgba(16, 185, 129, 0.2)',
-    color: '#10B981',
-    padding: '6px 14px',
-    borderRadius: '9999px',
-    fontSize: '0.8rem',
-    fontWeight: '600',
-    alignSelf: 'flex-start',
-    fontFamily: 'var(--font-mono)'
-  },
-  badgePulse: {
-    width: '8px',
-    height: '8px',
-    backgroundColor: '#10B981',
-    borderRadius: '50%',
-    display: 'inline-block',
-    animation: 'pulseGlow 2s infinite'
-  },
-  mainTitle: {
-    fontSize: '3.5rem',
-    lineHeight: '1.1',
-    color: '#FFFFFF'
-  },
-  nameText: {
-    background: 'linear-gradient(135deg, var(--aws-orange) 0%, var(--devops-blue) 100%)',
-    WebkitBackgroundClip: 'text',
-    WebkitTextFillColor: 'transparent',
-    fontWeight: '800'
-  },
-  typingSub: {
-    fontSize: '1.75rem',
-    color: '#E5E7EB',
-    minHeight: '42px',
-    fontWeight: '600'
-  },
-  dynamicText: {
-    color: 'var(--devops-blue)'
-  },
-  cursor: {
-    color: 'var(--aws-orange)',
-    animation: 'typingBlink 0.8s infinite',
-    marginLeft: '3px'
-  },
-  description: {
-    fontSize: '1.05rem',
-    color: 'var(--color-text-secondary)',
-    maxWidth: '540px',
-    lineHeight: '1.7'
-  },
-  actions: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '12px',
-    marginTop: '15px'
-  },
-  btn: {
-    padding: '0.85rem 1.6rem',
-    fontSize: '0.9rem'
-  },
-  terminalCol: {
-    width: '100%',
-    display: 'flex',
-    justifyContent: 'center'
-  }
-};
-
-// Let's add styling for mobile grid stacking in index.css so it overrides beautifully.
 export default Hero;

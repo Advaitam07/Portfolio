@@ -1,49 +1,62 @@
-import React from 'react';
+import { useEffect } from 'react';
+import AmbientCanvas from './components/AmbientCanvas';
 import Navbar from './components/Navbar';
+import PointerGlow from './components/PointerGlow';
+import QuickStats from './components/QuickStats';
+import ScrollProgress from './components/ScrollProgress';
 import Hero from './components/Hero';
 import About from './components/About';
-import CurrentlyLearning from './components/CurrentlyLearning';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Certifications from './components/Certifications';
 import Experience from './components/Experience';
+import Leadership from './components/Leadership';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+
+    document.documentElement.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((element, index) => {
+      element.style.setProperty('--reveal-delay', `${(index % 4) * 70}ms`);
+      observer.observe(element);
+    });
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('motion-ready');
+    };
+  }, []);
+
   return (
     <>
-      {/* Header Sticky Navigation */}
+      <a className="skip-link" href="#main">Skip to content</a>
+      <AmbientCanvas />
+      <PointerGlow />
+      <ScrollProgress />
       <Navbar />
-
-      {/* Main Sections */}
-      <main>
-        {/* Hero Banner with Console Terminal */}
+      <main id="main">
         <Hero />
-
-        {/* Profile Biography and Goals */}
+        <QuickStats />
         <About />
-
-        {/* Active Learning Targets */}
-        <CurrentlyLearning />
-
-        {/* Categorized Skills Dashboard */}
         <Skills />
-
-        {/* Feature Pipelines and Architectures */}
         <Projects />
-
-        {/* AWS / LPIC Credentials Validation */}
-        <Certifications />
-
-        {/* Career Growth Timeline */}
         <Experience />
-
-        {/* Get in Touch Form & Deployment Log Terminal */}
+        <Leadership />
+        <Certifications />
         <Contact />
       </main>
-
-      {/* Footer Navigation & Signatures */}
       <Footer />
     </>
   );
